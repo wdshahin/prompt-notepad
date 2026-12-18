@@ -192,10 +192,34 @@ textarea, input { transition: none !important; }
   /* Editor fills screen */
   .editor-main { flex: 1; overflow: hidden; }
 
-  /* Toolbar wraps on small screens */
-  .editor-toolbar { flex-wrap: wrap; gap: 6px !important; padding: 10px 12px !important; }
-  .editor-toolbar input { min-width: 0; }
-  .editor-tools { flex-wrap: wrap; }
+  /* Toolbar stacks title + horizontally scrollable tools on small screens */
+  .editor-toolbar {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+  .editor-toolbar input { width: 100%; min-width: 0; }
+  .editor-tools {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-shrink: 1 !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .editor-tools > * { flex-shrink: 0; white-space: nowrap; }
+  .editor-tools::-webkit-scrollbar { height: 3px; }
+  .editor-tools::-webkit-scrollbar-track { background: transparent; }
+  .editor-tools::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.25);
+    border-radius: 3px;
+  }
+  .wysiwyg-toolbar { padding: 6px 12px; max-width: 100%; }
 
   /* Toast bottom centre on mobile */
   .toast { bottom: 16px; right: 16px; left: 16px; justify-content: center; }
